@@ -363,9 +363,11 @@ export function runCommandHook(hook, payload, options = {}) {
       env: {
         ...process.env,
         DSH_HOOK_EVENT: String(payload.event ?? ''),
+        DSH_HOOK_ID: String(hook.id ?? ''),
         DSH_TOOL_NAME: String(payload.toolName ?? ''),
         DSH_CWD: String(cwd),
         DSH_FILE_PATH: String(payload.filePath ?? ''),
+        DSH_SESSION_ID: String(payload.sessionId ?? ''),
       },
       stdio: ['pipe', 'pipe', 'pipe'],
     })
@@ -381,7 +383,13 @@ export function runCommandHook(hook, payload, options = {}) {
     child.stderr?.on('data', append(errChunks, () => errBytes, (v) => { errBytes = v }))
 
     try {
-      child.stdin?.write(JSON.stringify(payload))
+      child.stdin?.on('error', () => {})
+      child.stdin?.write(`${JSON.stringify({
+        ...payload,
+        hookId: hook.id,
+        hookName: hook.name,
+        cwd,
+      })}\n`)
       child.stdin?.end()
     } catch {
       // Ignore stdin write error if child exited immediately

@@ -1,11 +1,11 @@
 {
-  "name": "dsh-hooks",
+  "name": "dsh-safety-hooks",
   "version": "1.0.0",
   "license": "MIT",
   "author": "Mach.G",
   "repository": {
     "type": "git",
-    "url": "https://github.com/165890/dsh-hooks.git"
+    "url": "git+https://github.com/165890/dsh-hooks.git"
   },
   "homepage": "https://github.com/165890/dsh-hooks#readme",
   "bugs": {

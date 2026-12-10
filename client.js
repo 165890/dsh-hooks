@@ -4,7 +4,7 @@
  */
 
 window.__ModuleLoader__.load({
-  id: 'dsh-hooks',
+  id: 'dsh-safety-hooks',
   factory(require) {
     const React = require('react')
     const h = React.createElement

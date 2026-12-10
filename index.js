@@ -226,6 +226,7 @@ export function apply(ctx, initialSeed) {
       argsText: target.argsText,
       arguments: exec?.arguments,
       cwd,
+      sessionId: exec?.agent?.session?.id ?? '',
       isSubagent,
     }
     const { decision, audits } = await evaluatePreTool(hooks, payload, runCommandHook, { signal: exec?.signal })
@@ -253,6 +254,7 @@ export function apply(ctx, initialSeed) {
       arguments: exec?.arguments,
       isError: result?.isError === true,
       cwd,
+      sessionId: exec?.agent?.session?.id ?? '',
       isSubagent,
     }
     const out = await evaluatePostTool(hooks, payload, runCommandHook, { signal: exec?.signal })
@@ -294,6 +296,7 @@ export function apply(ctx, initialSeed) {
       argsText: '',
       turn,
       cwd,
+      sessionId: session.id ?? '',
       isSubagent,
     }
     const out = await evaluateStop(hooks, payload, runCommandHook, { signal })

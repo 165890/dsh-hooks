@@ -1,4 +1,4 @@
-# dsh-hooks
+# dsh-safety-hooks
 
 > 面向 DeepSeek Harness (DSH) 的第三方开源声明式生命周期 Hooks 引擎：支持 **PreToolUse**（高危命令拦截/敏感文件审批）、**PostToolUse**（改后即时校验与结果回灌）与 **Stop**（回合结束门禁），内置安全防线、审计日志、Dry-Run 模拟测试器与项目级 `.dsh/hooks.json`。
 
@@ -8,13 +8,21 @@ Declarative lifecycle hooks engine for DeepSeek Harness: **PreToolUse**, **PostT
 
 ## 安装 / Install
 
-在 DeepSeek Harness 中打开 **插件 → + 添加插件**，直接粘贴本仓库的 GitHub 地址即可安装：
+### 方式 1：npm 包名直装（推荐，支持中国大陆镜像源免代理秒装）
+
+在 DeepSeek Harness 打开 **插件 → + 添加插件**，输入包名点 **安装** 并重启 DSH：
+
+```text
+dsh-safety-hooks
+```
+
+### 方式 2：GitHub 仓库直装
 
 ```text
 https://github.com/165890/dsh-hooks
 ```
 
-安装完成后重启 DSH，进入 **设置 → 生命周期 Hooks** 即可开关内置防线、添加自定义规则或使用快速模板。
+安装完成后进入 **设置 → 生命周期 Hooks** 即可开关内置防线、添加自定义规则或使用快速模板。
 
 ---
 
@@ -50,9 +58,18 @@ https://github.com/165890/dsh-hooks
 
 ---
 
+## 自定义命令 Hook 契约 / Command Hook Stdin & Env Contract
+
+每次执行 `type: "command"` 的 Hook 时，引擎都会向子进程注入以下上下文：
+- **标准输入 (`stdin`)**：单行 JSON，包含 `event`、`hookId`、`hookName`、`toolName`、`filePath`、`command`、`arguments`、`cwd`、`sessionId`、`isSubagent`（`PostToolUse` 另含 `isError`）。
+- **环境变量**：`DSH_HOOK_EVENT`、`DSH_HOOK_ID`、`DSH_TOOL_NAME`、`DSH_FILE_PATH`、`DSH_CWD`、`DSH_SESSION_ID`。
+- **退出码与结构化响应**：退出码 `2` 或 stdout 输出 JSON `{"decision":"deny"|"ask","reason":"..."}` 即可精确拦截或触发人工审批。
+
+---
+
 ## 卸载 / Uninstall
 
-在 **插件** 页卸载 `dsh-hooks` 即可；如需清理配置与审计日志，可手动删除 `~/.dsh/dsh-hooks.json` 和 `~/.dsh/dsh-hooks.audit.json`。
+在 **插件** 页卸载 `dsh-safety-hooks` 即可；如需清理配置与审计日志，可手动删除 `~/.dsh/dsh-hooks.json` 和 `~/.dsh/dsh-hooks.audit.json`。
 
 ---
 
