@@ -1,0 +1,54 @@
+{
+  "name": "dsh-hooks",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Mach.G",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/165890/dsh-hooks.git"
+  },
+  "homepage": "https://github.com/165890/dsh-hooks#readme",
+  "bugs": {
+    "url": "https://github.com/165890/dsh-hooks/issues"
+  },
+  "description": "Declarative lifecycle hooks engine for DeepSeek Harness (PreToolUse, PostToolUse, Stop) with built-in safety rules, workspace .dsh/hooks.json support, audit log, and dry-run tester.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "hooks",
+    "guardrails"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "engine.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

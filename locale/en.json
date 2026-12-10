@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Lifecycle Hooks",
+    "description": "Declarative lifecycle hooks engine (PreToolUse, PostToolUse, Stop) with built-in safety rules, workspace .dsh/hooks.json support, audit log, and dry-run tester."
+  }
+}
