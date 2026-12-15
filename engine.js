@@ -217,6 +217,8 @@ export const HOOK_TEMPLATES = Object.freeze([
   }),
 ])
 
+const JS_SYNTAX_CHECK_CMD = 'node -e "const fs=require(\'node:fs\'),cp=require(\'node:child_process\'),f=process.env.DSH_FILE_PATH;if(!f||!fs.existsSync(f))process.exit(0);const src=fs.readFileSync(f,\'utf8\');const r=cp.spawnSync(process.execPath,[\'--check\',f],{encoding:\'utf8\'});if(r.status===0){if(/\\.js$/i.test(f)&&/^\\s*(?:import|export)\\b/m.test(src)){const m=cp.spawnSync(process.execPath,[\'--input-type=module\',\'--check\'],{input:src,encoding:\'utf8\'});if(m.status!==0){process.stderr.write(m.stderr||\'\');process.exit(m.status||1);}}process.exit(0);}const e=r.stderr||\'\';if(/\\.js$/i.test(f)&&/outside a module|Unexpected token .*export|Failed to load the ES module|import\\.meta/i.test(e)){const m=cp.spawnSync(process.execPath,[\'--input-type=module\',\'--check\'],{input:src,encoding:\'utf8\'});if(m.status===0)process.exit(0);process.stderr.write(m.stderr||e);process.exit(m.status||1);}process.stderr.write(e);process.exit(r.status||1);"'
+
 export function expandBuiltinHooks(builtins) {
   const b = builtins ?? {}
   const list = []
@@ -251,13 +253,13 @@ export function expandBuiltinHooks(builtins) {
   if (b.jsSyntaxCheck === true) {
     list.push({
       id: 'builtin:js-syntax-check',
-      name: 'JS/MJS/CJS 改动即时语法校验（node --check）',
+      name: 'JS/MJS/CJS 改动即时语法校验（CJS/ESM 自适应）',
       enabled: true,
       event: 'PostToolUse',
       matcher: Array.from(FILE_WRITE_TOOL_NAMES).join('|'),
       pathGlob: '**/*.js,**/*.mjs,**/*.cjs',
       type: 'command',
-      command: 'node --check "{{file}}"',
+      command: JS_SYNTAX_CHECK_CMD,
       blockOnFail: true,
       injectOutput: true,
       timeoutSec: 15,

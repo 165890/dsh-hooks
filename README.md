@@ -31,7 +31,7 @@ https://github.com/165890/dsh-hooks
 - **PreToolUse** (`tools/pre-execute`)：在工具执行前拦截（`deny`）或触发人工审批（`ask`）。
   - 内置 **高危命令防线**：拦截 `rm -rf /`、`Remove-Item -Recurse -Force`、`git push --force`、`git reset --hard`、`git clean -fd` 等破坏性命令（即使开启全局免审批也有效）。
   - 内置 **敏感凭据保护**：修改 `.env`、`.credentials.yaml`、`*.pem`、`id_rsa` 等敏感文件前强制触发人工确认（`ask`）。
-- **PostToolUse** (`tools/post-execute`)：文件改动或命令执行后自动跑校验（内置支持 JS/MJS/CJS `node --check`、Python `py_compile`、JSON 格式校验），失败直接阻断并回灌报错给模型修复。
+- **PostToolUse** (`tools/post-execute`)：文件改动或命令执行后自动跑校验（内置支持 JS/MJS/CJS CJS/ESM 自适应语法校验、Python `py_compile`、JSON 格式校验），失败直接阻断并回灌报错给模型修复。
 - **Stop** (`agent/turn-stopping`)：回合结束前执行门禁命令（受单回合 `maxStopBlocks` 上限保护）。
 - **项目级 `.dsh/hooks.json`**：支持工作区自定义规则，并提供安全开关 `allowProjectCommands`（关闭时仅允许声明式规则拦截，禁止执行项目自带 Shell 命令）。
 - **Dry-Run 模拟测试器 & 审计日志**：设置页支持不执行真实命令直接测试规则命中，最近 50 条触发记录持久化保存在 `~/.dsh/dsh-hooks.audit.json`。
